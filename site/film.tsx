@@ -34,7 +34,7 @@ let setScene: (s: Scene) => void = () => {};
 function shot(name: string, hero = false): Shot {
   const item = ITEMS.find(i => i.name === name)!;
   const f = FRAME[name] ?? {};
-  return { kind: 'loader', item, size: hero ? 940 : f.size ?? 640, phase: f.phase ?? 1, dark: item.group === 'Shaders', props: f.props ?? {}, hero };
+  return { kind: 'loader', item, size: hero ? 940 : f.size ?? 640, phase: hero ? .5 : f.phase ?? 1, dark: item.group === 'Shaders', props: f.props ?? {}, hero };
 }
 
 function Frame({ dark, children }: { dark: boolean; children: ReactNode }) {

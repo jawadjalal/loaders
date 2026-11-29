@@ -7,6 +7,9 @@ import { REPO } from './exports';
 import './captain-tokens.css';
 import './site.css';
 
+// the order on the wall: with the shaders' hero before the last two small groups, dense packing leaves no holes
+const ORDER = ['Agents', 'Text', 'Generative', 'Physical', 'Shaders', 'Shapes', 'Progress'];
+const WALL = [...ITEMS].sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
 const byName = (n: string | null) => ITEMS.find(i => i.name === n) ?? null;
 const fromURL = () => byName(new URLSearchParams(location.search).get('l'))?.name ?? null;
 
@@ -88,7 +91,7 @@ function App() {
       </header>
       <main className={open ? 'is-open' : undefined}>
         <div className="wall">
-          {ITEMS.map((i, k) => <Cell key={i.name} item={i} first={ITEMS[k - 1]?.group !== i.group} open={open === i.name} onOpen={onOpen} />)}
+          {WALL.map((i, k) => <Cell key={i.name} item={i} first={WALL[k - 1]?.group !== i.group} open={open === i.name} onOpen={onOpen} />)}
         </div>
       </main>
       <aside id="playground" className={open && shown ? 'panel on' : 'panel'} aria-label="Playground" inert={!open} hidden={!item}>
