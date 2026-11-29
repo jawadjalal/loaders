@@ -21,7 +21,7 @@ const H = 860; // a loader's height in the frame: 80% of 1080
 
 // the montage, ordered for rhythm: colour, ground and shape change on every cut
 const TOUR = ['thinking', 'mesh', 'fold', 'dotfield', 'delegating', 'ink', 'squircle', 'halftone', 'glass', 'planning', 'beads',
-  'flow', 'liquid', 'ascii', 'searching', 'bloom', 'grain', 'polygon', 'dither', 'waiting', 'draw', 'breathe'];
+  'flow', 'liquid', 'ascii', 'searching', 'bloom', 'grain', 'polygon', 'waiting', 'draw', 'breathe'];
 
 // per shot: its height, where in its motion the shot starts, and props
 const FRAME: Record<string, { size?: number; phase?: number; props?: Record<string, unknown> }> = {
@@ -30,7 +30,7 @@ const FRAME: Record<string, { size?: number; phase?: number; props?: Record<stri
   thinking: { phase: 2.2 }, searching: { phase: 1 }, planning: { size: 820, phase: 1.5 }, delegating: { phase: .55 }, waiting: { size: 1800, phase: .35 },
   dotfield: { phase: 2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 7, density: 1 } },
   dither: { size: 1000, phase: .3 }, bloom: { size: 1000, phase: 1, props: { density: 1 } }, liquid: { phase: 1.1 }, beads: { size: 1000, phase: .2 },
-  fold: { size: 1200, phase: 2.25 }, ink: { size: 1000, phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
+  fold: { size: 1200, phase: 2.25 }, ink: { size: 1000, phase: 1.5 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
   mesh: { size: 1100, phase: 2 }, glass: { phase: 1.2 }, grain: { size: 1400, phase: .6 },
 };
 
