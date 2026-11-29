@@ -29,7 +29,7 @@ const FRAME: Record<string, { size?: number; phase?: number; props?: Record<stri
   thinking: { phase: 2.2 }, searching: { phase: 1 }, planning: { size: 820, phase: 1.5 }, delegating: { phase: .55 }, waiting: { size: 760, phase: .35 },
   dotfield: { phase: 2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 4, density: .9 } },
   dither: { phase: .3 }, bloom: { phase: 1 }, liquid: { phase: 1.1 }, beads: { size: 760, phase: .2 },
-  fold: { phase: .25 }, ink: { phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
+  fold: { size: 1200, phase: 2.25 }, ink: { phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
   mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { phase: .6 },
 };
 
@@ -205,7 +205,12 @@ window.__film = film;
 Promise.all(['400 40px "Geist Mono"', '400 40px "Instrument Sans"', '500 40px "Instrument Sans"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => document.fonts.ready).then(() => {
   window.__ready = true;
   const at = Q.get('at');
-  if (at === 'tune') { setScene({ kind: 'tune' }); return; }
+  if (at === 'tune') {
+    const ready = new Promise<void>(r => { tuneReady = r; });
+    setScene({ kind: 'tune' });
+    (window as { __tune?: () => Promise<void> }).__tune = () => ready.then(() => tune(BEAT * 5));
+    return;
+  }
   if (at === 'end') { setScene({ kind: 'end' }); return; }
   if (at != null) { setScene(shot(SHOTS[+at] ?? 'pendulum')); return; }
   if (!REC) setTimeout(() => void film(), 300);
