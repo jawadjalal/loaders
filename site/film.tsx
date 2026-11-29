@@ -2,6 +2,7 @@
 // Open it without ?rec to watch it play in real time, scaled to the window. ?at=<shot index>|tune|end holds one scene, for checking.
 // Cut on a fixed 1.3 s beat; every loader fills most of the frame height; no captions; a locked camera in every shot.
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ITEMS, type Item } from './defs';
 import { Playground } from './playground';
@@ -101,8 +102,8 @@ async function tween(ms: number, fn: (k: number) => void) {
 }
 
 /** the cursor on eased paths; while dragging, the thumb sits under it */
-async function tune(ms: number) {
-  const t0 = performance.now();
+/** runs the customizer until `end` (a performance.now() time) */
+async function tune(end: number) {
   let cur = { x: 0, y: 0, down: false, on: true };
   const put = () => cursorSet({ ...cur });
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
@@ -144,7 +145,7 @@ async function tune(ms: number) {
     sw.click();
     cur.down = false; put();
   }
-  await wait(Math.max(0, ms - (performance.now() - t0)));
+  await until(end);
 }
 
 function End() {
@@ -171,12 +172,18 @@ function Film() {
 
 const SHOTS = ['pendulum', 'scramble', ...TOUR];
 
+// every cut sits on an absolute beat, so waits never drift, and commits in the frame it lands on
+const until = (t: number) => wait(Math.max(0, t - performance.now() - 1));
+const cut = (s: Scene) => flushSync(() => setScene(s));
+
 async function film() {
-  for (const name of SHOTS) { setScene(shot(name)); await wait(BEAT); }
-  await new Promise<void>(r => { tuneReady = r; setScene({ kind: 'tune' }); });
-  await tune(BEAT * 5);
-  setScene({ kind: 'end' });
-  await wait(BEAT * 3);
+  const t0 = performance.now();
+  let at = t0;
+  for (const name of SHOTS) { cut(shot(name)); await until(at += BEAT); }
+  await new Promise<void>(r => { tuneReady = r; cut({ kind: 'tune' }); });
+  await tune(at += BEAT * 5);
+  cut({ kind: 'end' });
+  await until(at += BEAT * 3);
   window.__done = true;
 }
 
@@ -208,7 +215,7 @@ Promise.all(['400 40px "Geist Mono"', '400 40px "Instrument Sans"', '500 40px "I
   if (at === 'tune') {
     const ready = new Promise<void>(r => { tuneReady = r; });
     setScene({ kind: 'tune' });
-    (window as { __tune?: () => Promise<void> }).__tune = () => ready.then(() => tune(BEAT * 5));
+    (window as { __tune?: () => Promise<void> }).__tune = () => ready.then(() => tune(performance.now() + BEAT * 5));
     return;
   }
   if (at === 'end') { setScene({ kind: 'end' }); return; }
