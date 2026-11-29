@@ -11,7 +11,8 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 await page.addInitScript(CLOCK);
-const step = (n, ms = 1000 / 30) => page.evaluate(([n, ms]) => { for (let i = 0; i < n; i++) window.__step(ms); }, [n, ms]);
+// one step per evaluate, so awaited frames (the cursor's tweens) resume between steps, as in a take
+const step = async (n, ms = 1000 / 30) => { for (let i = 0; i < n; i++) await page.evaluate(ms => window.__step(ms), ms); };
 for (const at of [...Array.from({ length: +COUNT }, (_, i) => String(i)), 'tune', 'end']) {
   await page.goto(`${base}/film?rec=1&at=${at}&v=${Date.now()}`, { waitUntil: 'networkidle' });
   for (let i = 0; i < 200 && !(await page.evaluate(() => !!window.__ready)); i++) await page.waitForTimeout(100);

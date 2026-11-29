@@ -25,12 +25,12 @@ const TOUR = ['thinking', 'mesh', 'fold', 'dotfield', 'delegating', 'ink', 'squi
 // per shot: its height, where in its motion the shot starts, and props
 const FRAME: Record<string, { size?: number; phase?: number; props?: Record<string, unknown> }> = {
   pendulum: { size: 1000, phase: 12.2, props: { density: 1 } },
-  scramble: { size: 520, phase: .45, props: { text: '35 loaders' } },
-  thinking: { phase: 2.2 }, searching: { phase: 1 }, planning: { size: 820, phase: 1.5 }, delegating: { phase: .55 }, waiting: { size: 760, phase: .35 },
-  dotfield: { phase: 2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 4, density: .9 } },
-  dither: { phase: .3 }, bloom: { phase: 1 }, liquid: { phase: 1.1 }, beads: { size: 760, phase: .2 },
-  fold: { size: 1200, phase: 2.25 }, ink: { phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
-  mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { phase: .6 },
+  scramble: { size: 580, phase: .45, props: { text: '35 loaders' } },
+  thinking: { phase: 2.2 }, searching: { phase: 1 }, planning: { size: 820, phase: 1.5 }, delegating: { phase: .55 }, waiting: { size: 1800, phase: .35 },
+  dotfield: { phase: 2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 7, density: 1 } },
+  dither: { size: 1000, phase: .3 }, bloom: { phase: 1, props: { density: 1 } }, liquid: { phase: 1.1 }, beads: { size: 1000, phase: .2 },
+  fold: { size: 1200, phase: 2.25 }, ink: { size: 1000, phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
+  mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { size: 1100, phase: .6 },
 };
 
 interface Shot { kind: 'loader'; item: Item; size: number; phase: number; dark: boolean; props: Record<string, unknown> }
@@ -57,7 +57,7 @@ function LoaderShot({ s }: { s: Shot }) {
 }
 
 /* ---------- the customizer: the real playground at 3x, one loader reshaped by its sliders ---------- */
-const K = 3;
+const K = 3.6;
 const TUNE_CSS = `
 .fpg { position: absolute; left: 0; top: 0; width: ${1920 / K}px; height: ${1080 / K}px; transform: scale(${K}); transform-origin: 0 0; background: var(--captain-ground); color: var(--captain-ink); }
 .fpg .pg { display: grid; grid-template-columns: 1fr 236px; height: 100%; }
@@ -73,7 +73,7 @@ let cursorSet: (c: { x: number; y: number; down: boolean; on: boolean }) => void
 let tuneReady: () => void = () => {};
 
 function Tune() {
-  const item = ITEMS.find(i => i.name === 'orbit')!;
+  const item = ITEMS.find(i => i.name === 'polygon')!;
   const [cur, setCur] = useState({ x: 0, y: 0, down: false, on: false });
   cursorSet = setCur;
   useEffect(() => { requestAnimationFrame(() => tuneReady()); }, []);
@@ -135,7 +135,7 @@ async function tune(ms: number) {
   put();
   await drag('Size', 280, 700);
   await drag('Density', 1, 700);
-  await drag('Stroke', 7, 600);
+  await drag('Stroke', 3.5, 600);
   const sw = document.querySelectorAll<HTMLElement>('.fpg .swatches .sw')[3] ?? null;
   if (sw) {
     const r = sw.getBoundingClientRect();
@@ -154,7 +154,7 @@ function End() {
     <div style={{ position: 'absolute', inset: 0, background: LIGHT.bg, color: LIGHT.ink }}>
       <div ref={ref} style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 56 }}>
         <div style={{ font: '500 136px/1 var(--captain-font)', letterSpacing: '-.025em' }}>captain-loaders.vercel.app</div>
-        <div style={{ font: '400 40px/1 var(--captain-font-mono)', color: LIGHT.ink2 }}>npx shadcn@latest add https://captain-loaders.vercel.app/r/orbit.json</div>
+        <div style={{ font: '400 48px/1 var(--captain-font-mono)', color: LIGHT.ink2 }}>npx shadcn add https://captain-loaders.vercel.app/r/polygon.json</div>
       </div>
     </div>
   );

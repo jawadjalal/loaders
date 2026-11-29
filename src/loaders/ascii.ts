@@ -9,7 +9,7 @@ const ascii: LoaderDef<S> = {
   setup({ el, p, rnd }) {
     const cols = Math.round(lerp(10, 22, p.density)), fs = p.w / cols / .6, rows = Math.max(3, Math.floor(p.h / fs));
     const pre = el.appendChild(document.createElement('pre'));
-    pre.style.cssText = `margin:0;font:${fs.toFixed(2)}px/1 var(--captain-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);letter-spacing:0;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;user-select:none`;
+    pre.style.cssText = `margin:0;padding:0;border:0;background:none;max-height:none;white-space:pre;color:inherit;font:${fs.toFixed(2)}px/1 var(--captain-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);letter-spacing:0;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;user-select:none`;
     return { pre, cols, rows, ph: rnd() * 6.28 };
   },
   frame({ s }, t) {
