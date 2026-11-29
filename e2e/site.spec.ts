@@ -83,6 +83,7 @@ test('the playground opens, tunes and copies', async ({ page, context }) => {
 
   await panel.getByRole('tab', { name: 'Prompt' }).click();
   await panel.getByRole('button', { name: 'copy' }).click();
+  await expect(panel.getByRole('button', { name: 'copied' })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('npx shadcn@latest add');
 
   await page.keyboard.press('Escape');
@@ -96,6 +97,7 @@ test('the copied HTML runs on its own', async ({ page, context }) => {
   const panel = page.locator('.panel.on');
   await panel.getByRole('tab', { name: 'HTML' }).click();
   await panel.getByRole('button', { name: 'copy' }).click();
+  await expect(panel.getByRole('button', { name: 'copied' })).toBeVisible();
   const html = await page.evaluate(() => navigator.clipboard.readText());
   const errs = errors(page);
   await page.setContent(`<!doctype html><body>${html}</body>`);
