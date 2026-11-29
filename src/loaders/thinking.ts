@@ -36,7 +36,7 @@ const thinking: LoaderDef<S> = {
     g.fillStyle = accent;
     g.lineCap = 'round';
     g.lineWidth = p.stroke;
-    for (let k = 7; k >= 1; k--) {
+    for (let k = Math.min(7, i); k >= 1; k--) {
       const a = at(k), b = at(k - 1), fade = 1 - (k - f) / 7;
       g.globalAlpha = Math.max(0, fade) * .55;
       g.beginPath();
@@ -46,7 +46,7 @@ const thinking: LoaderDef<S> = {
       g.globalAlpha = Math.max(0, fade) * .8;
       dot(g, a[0], a[1], S * .036 * (.5 + fade * .5));
     }
-    const a = at(1), b = at(0);
+    const a = i ? at(1) : at(0), b = at(0);
     g.globalAlpha = 1;
     dot(g, lerp(a[0], b[0], f), lerp(a[1], b[1], f), S * .055);
     g.globalAlpha = 1;
