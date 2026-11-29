@@ -28,9 +28,9 @@ const FRAME: Record<string, { size?: number; phase?: number; props?: Record<stri
   scramble: { size: 580, phase: .45, props: { text: '35 loaders' } },
   thinking: { phase: 2.2 }, searching: { phase: 1 }, planning: { size: 820, phase: 1.5 }, delegating: { phase: .55 }, waiting: { size: 1800, phase: .35 },
   dotfield: { phase: 2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 7, density: 1 } },
-  dither: { size: 1000, phase: .3 }, bloom: { phase: 1, props: { density: 1 } }, liquid: { phase: 1.1 }, beads: { size: 1000, phase: .2 },
+  dither: { size: 1000, phase: .3 }, bloom: { size: 1000, phase: 1, props: { density: 1 } }, liquid: { phase: 1.1 }, beads: { size: 1000, phase: .2 },
   fold: { size: 1200, phase: 2.25 }, ink: { size: 1000, phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
-  mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { size: 1100, phase: .6 },
+  mesh: { size: 1100, phase: 2 }, glass: { phase: 1.2 }, grain: { size: 1400, phase: .6 },
 };
 
 interface Shot { kind: 'loader'; item: Item; size: number; phase: number; dark: boolean; props: Record<string, unknown> }
