@@ -2,7 +2,8 @@
 // usage (on a box): node perf.mjs [base=https://captain-loaders.vercel.app]
 import { chromium } from 'playwright';
 const base = process.argv[2] ?? 'https://captain-loaders.vercel.app';
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+// default flags: forcing GPU raster through SwiftShader on a box with no GPU makes 2D canvas crawl (3 fps)
+const browser = await chromium.launch();
 for (const cell of [112, 200]) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1200 }, deviceScaleFactor: 1 });
   await page.goto(`${base}/perf?cell=${cell}&v=${Date.now()}`, { waitUntil: 'networkidle' });

@@ -91,7 +91,7 @@ Measured, not estimated. Sizes are minified and gzipped; `npm run size` prints t
 | The runtime it needs (`mount`) | 1,829 B |
 | A loader with its runtime | 2.4 to 3.2 KB; the three shaders 3.6 to 3.8 KB with the WebGL helper |
 | All 35 as React components | 17.8 KB |
-| All 35 on one page at once | 58.8 fps, p95 frame 16.8 ms, headless Chromium on a 2 vCPU box with no GPU |
+| All 35 on one page at once | 60.0 fps (p95 frame 16.7 ms) at 112 px; 45.6 fps (p95 33.4 ms) at 200 px. Headless Chromium on a 2 vCPU box with no GPU, shaders on SwiftShader |
 | axe (WCAG 2.2 AA + best practice) | 0 violations on the gallery and playground, light and dark |
 | Tests | 283 unit (every loader: label, SSR, still pose, cleanup, seeding), 11 end to end |
 
