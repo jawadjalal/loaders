@@ -9,3 +9,4 @@ e2e-results.json
 .vercel
 .DS_Store
 .env*
+media/*.mp4

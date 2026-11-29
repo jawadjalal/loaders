@@ -126,6 +126,10 @@ npm run build:site && npx playwright test
 
 CI runs all of it, plus the registry freshness and strict type checks, on every push.
 
+## Credits
+
+The loaders use no libraries; everything they draw is written here. Built and checked with [Vite](https://vite.dev), [tsup](https://tsup.egoist.dev), [esbuild](https://esbuild.github.io), [Vitest](https://vitest.dev), [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core), and shipped through the [shadcn registry](https://ui.shadcn.com/docs/registry) format. Braille timing follows [cli-spinners](https://github.com/sindresorhus/cli-spinners); usage rules follow [Geist](https://vercel.com/geist). Instrument Sans is by Rodrigo Fuenzalida and Jordan Egstad (OFL).
+
 ## License
 
 MIT, Jawad Jalal.
