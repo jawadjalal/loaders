@@ -21,7 +21,7 @@ const FRAME: Record<string, { size?: number; phase?: number; props?: Record<stri
   shimmer: { size: 240, phase: .1, props: { text: 'Thinking' } }, anagram: { size: 240, phase: 1.15, props: { text: 'Planning' } },
   counter: { size: 260, phase: .9, props: { text: 'tokens' } }, braille: { size: 240, props: { text: 'Working' } },
   dotfield: { phase: 2 }, orbit: { phase: 1.2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: {}, flock: {},
-  dither: { phase: .3 }, bloom: { phase: 1 }, liquid: { phase: 1.1 }, pendulum: { phase: 4.2, props: { density: 1 } }, beads: { size: 520, phase: .2 },
+  dither: { phase: .3 }, bloom: { phase: 1 }, liquid: { phase: 1.1 }, pendulum: { phase: 6.6, props: { density: 1 } }, beads: { size: 520, phase: .2 },
   fold: { phase: .25 }, ink: { phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
   inchworm: { size: 100, phase: .2 }, skeleton: { size: 420 }, ticks: { phase: .4 }, mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { phase: .6 },
 };
@@ -34,7 +34,7 @@ let setScene: (s: Scene) => void = () => {};
 function shot(name: string, hero = false): Shot {
   const item = ITEMS.find(i => i.name === name)!;
   const f = FRAME[name] ?? {};
-  return { kind: 'loader', item, size: hero ? 940 : f.size ?? 640, phase: hero ? .5 : f.phase ?? 1, dark: item.group === 'Shaders', props: f.props ?? {}, hero };
+  return { kind: 'loader', item, size: hero ? 940 : f.size ?? 640, phase: hero ? 12.2 : f.phase ?? 1, dark: item.group === 'Shaders', props: f.props ?? {}, hero };
 }
 
 function Frame({ dark, children }: { dark: boolean; children: ReactNode }) {
