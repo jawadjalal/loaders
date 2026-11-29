@@ -1,0 +1,10 @@
+node_modules
+dist
+site-dist
+.box
+test-results
+playwright-report
+e2e-results.json
+.registry-check
+.vercel
+.DS_Store

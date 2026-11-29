@@ -1,0 +1,1037 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "captain-loaders",
+  "homepage": "https://captain-loaders.vercel.app",
+  "items": [
+    {
+      "name": "thinking",
+      "type": "registry:component",
+      "title": "Thinking loader",
+      "description": "A spark walking a lattice, lighting what it touches. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=thinking",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/thinking.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/thinking.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/thinking.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/thinking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading",
+      "type": "registry:component",
+      "title": "Reading loader",
+      "description": "Lines of a page, read word by word. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=reading",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/reading.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/reading.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/reading.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/reading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "searching",
+      "type": "registry:component",
+      "title": "Searching loader",
+      "description": "A lens drifting over a field of dots. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=searching",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/searching.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/searching.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/searching.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/searching.tsx"
+        }
+      ]
+    },
+    {
+      "name": "planning",
+      "type": "registry:component",
+      "title": "Planning loader",
+      "description": "A tree grows its options, then picks a route. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=planning",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/planning.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/planning.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/planning.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/planning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delegating",
+      "type": "registry:component",
+      "title": "Delegating loader",
+      "description": "Work fans out to a ring of agents and comes back. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=delegating",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/delegating.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/delegating.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/delegating.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/delegating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waiting",
+      "type": "registry:component",
+      "title": "Waiting on you loader",
+      "description": "Two eyes look around, blink, then look at you. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=waiting",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/waiting.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/waiting.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/waiting.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/waiting.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scramble",
+      "type": "registry:component",
+      "title": "Scramble loader",
+      "description": "Letters decode from glyphs, left to right. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=scramble",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/scramble.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/scramble.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/scramble.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/scramble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:component",
+      "title": "Typewriter loader",
+      "description": "Types, pauses like a person, backspaces, types the next. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=typewriter",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/typewriter.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/typewriter.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/typewriter.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/typewriter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shimmer",
+      "type": "registry:component",
+      "title": "Shimmer loader",
+      "description": "A wave passes through the letters, one at a time. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=shimmer",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/shimmer.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/shimmer.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/shimmer.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/shimmer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "anagram",
+      "type": "registry:component",
+      "title": "Anagram loader",
+      "description": "The word shuffles itself and finds its way back. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=anagram",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/anagram.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/anagram.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/anagram.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/anagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "counter",
+      "type": "registry:component",
+      "title": "Counter loader",
+      "description": "Odometer digits rolling up in bursts. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=counter",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/counter.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/counter.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/counter.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "braille",
+      "type": "registry:component",
+      "title": "Braille loader",
+      "description": "A worm of braille dots for inline text. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=braille",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/braille.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/braille.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/braille.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/braille.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dotfield",
+      "type": "registry:component",
+      "title": "Dot field loader",
+      "description": "Two ripples crossing a grid of dots. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=dotfield",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/dotfield.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/dotfield.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/dotfield.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/dotfield.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit",
+      "type": "registry:component",
+      "title": "Orbit loader",
+      "description": "Three tilted orbits with comet tails, in depth. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=orbit",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/orbit.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/orbit.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/orbit.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breathe",
+      "type": "registry:component",
+      "title": "Breathing grid loader",
+      "description": "Squares that breathe and turn on a slow noise. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=breathe",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/breathe.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/breathe.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/breathe.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/breathe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:component",
+      "title": "Halftone loader",
+      "description": "A halftone screen with two lights moving under it. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=halftone",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/halftone.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/halftone.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/halftone.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/halftone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ascii",
+      "type": "registry:component",
+      "title": "ASCII loader",
+      "description": "Interference drawn in characters. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=ascii",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/ascii.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/ascii.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/ascii.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/ascii.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "type": "registry:component",
+      "title": "Flow field loader",
+      "description": "Particles riding a turning current. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=flow",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/flow.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/flow.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/flow.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flock",
+      "type": "registry:component",
+      "title": "Flock loader",
+      "description": "A tiny swarm following one bright leader. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=flock",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/flock.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/flock.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/flock.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/flock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dither",
+      "type": "registry:component",
+      "title": "Dither loader",
+      "description": "A pulse of light, ordered-dithered to pixels. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=dither",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/dither.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/dither.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/dither.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/dither.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bloom",
+      "type": "registry:component",
+      "title": "Bloom loader",
+      "description": "A sunflower of dots, pulsing outward. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=bloom",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/bloom.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/bloom.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/bloom.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/bloom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid",
+      "type": "registry:component",
+      "title": "Liquid loader",
+      "description": "A vessel filling, sloshing, draining. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=liquid",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/liquid.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/liquid.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/liquid.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/liquid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pendulum",
+      "type": "registry:component",
+      "title": "Pendulum wave loader",
+      "description": "Fifteen pendulums drifting in and out of phase. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=pendulum",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/pendulum.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/pendulum.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/pendulum.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/pendulum.tsx"
+        }
+      ]
+    },
+    {
+      "name": "beads",
+      "type": "registry:component",
+      "title": "Glass beads loader",
+      "description": "Three glass beads bouncing, squashing on landing. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=beads",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/beads.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/beads.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/beads.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/beads.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold",
+      "type": "registry:component",
+      "title": "Paper fold loader",
+      "description": "A sheet folding in half, in half again, and open. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=fold",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/fold.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/fold.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/fold.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/fold.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink",
+      "type": "registry:component",
+      "title": "Ink loader",
+      "description": "Drops of ink spreading in water. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=ink",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/ink.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/ink.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/ink.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/ink.tsx"
+        }
+      ]
+    },
+    {
+      "name": "squircle",
+      "type": "registry:component",
+      "title": "Squircle loader",
+      "description": "One shape morphing from circle to squircle to flower. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=squircle",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/squircle.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/squircle.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/squircle.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/squircle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "polygon",
+      "type": "registry:component",
+      "title": "Polygons loader",
+      "description": "Nested polygons stepping round, one vertex at a time. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=polygon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/polygon.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/polygon.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/polygon.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/polygon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "draw",
+      "type": "registry:component",
+      "title": "Line loader",
+      "description": "A line drawing itself, then letting go. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=draw",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/draw.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/draw.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/draw.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/draw.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inchworm",
+      "type": "registry:component",
+      "title": "Inchworm loader",
+      "description": "An indeterminate bar that moves like it means it. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=inchworm",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/inchworm.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/inchworm.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/inchworm.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/inchworm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton loader",
+      "description": "A card skeleton breathing in reading order. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=skeleton",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/skeleton.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/skeleton.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/skeleton.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticks",
+      "type": "registry:component",
+      "title": "Dial loader",
+      "description": "A comet of lit ticks around a dial. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=ticks",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/ticks.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/ticks.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/ticks.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/ticks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mesh",
+      "type": "registry:component",
+      "title": "Mesh gradient loader",
+      "description": "Four colours drifting in a pulsing orb, with grain. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=mesh",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/mesh.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/mesh.ts"
+        },
+        {
+          "path": "src/gl.ts",
+          "type": "registry:component",
+          "target": "components/loaders/gl.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/mesh.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/mesh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass",
+      "type": "registry:component",
+      "title": "Glass loader",
+      "description": "A wobbling glass drop bending the stripes behind it. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=glass",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/glass.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/glass.ts"
+        },
+        {
+          "path": "src/gl.ts",
+          "type": "registry:component",
+          "target": "components/loaders/gl.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/glass.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grain",
+      "type": "registry:component",
+      "title": "Grain loader",
+      "description": "A lit sphere made of film grain. Part of Captain loaders: typed, seeded, accessible, under 2 KB. https://captain-loaders.vercel.app/?l=grain",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/loaders/grain.ts",
+          "type": "registry:component",
+          "target": "components/loaders/defs/grain.ts"
+        },
+        {
+          "path": "src/gl.ts",
+          "type": "registry:component",
+          "target": "components/loaders/gl.ts"
+        },
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/loaders/core.ts"
+        },
+        {
+          "path": "src/react.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/react.tsx"
+        },
+        {
+          "path": "src/grain.tsx",
+          "type": "registry:component",
+          "target": "components/loaders/grain.tsx"
+        }
+      ]
+    }
+  ]
+}

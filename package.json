@@ -1,0 +1,50 @@
+{
+  "name": "captain-loaders",
+  "version": "0.1.0",
+  "description": "Thirty-five loading states for agents and apps: thinking, reading, searching, text, generative, physical, shapes, progress and shaders. Typed, seeded, accessible, each one tiny. React or plain HTML, plus a shadcn registry.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://captain-loaders.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/jawadjalal/loaders.git" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./vanilla": { "types": "./dist/vanilla.d.ts", "import": "./dist/vanilla.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "LICENSE", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsup && node scripts/post.mjs && node scripts/standalone.mjs --out dist/v",
+    "build:site": "vite build && node scripts/standalone.mjs --out site-dist/v && node scripts/registry.mjs --out site-dist/r",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "size": "node scripts/size.mjs",
+    "registry": "node scripts/registry.mjs",
+    "registry:typecheck": "node scripts/registry.mjs --typecheck"
+  },
+  "peerDependencies": { "react": ">=18.2", "react-dom": ">=18.2" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-dom": { "optional": true } },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.65.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.3.0",
+    "@types/node": "22.15.29",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "@vitejs/plugin-react": "4.5.0",
+    "esbuild": "0.25.5",
+    "jsdom": "26.1.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "tsup": "8.5.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.1.4"
+  },
+  "keywords": ["loader", "spinner", "loading", "skeleton", "thinking", "agent", "ai", "react", "shadcn", "canvas", "webgl", "captain"]
+}
