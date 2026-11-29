@@ -1,6 +1,5 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { GROUPS } from '../src/catalog';
 import { ITEMS, fit, type Item } from './defs';
 import { Playground, type Start } from './playground';
 import { PALETTES } from './palettes';
@@ -11,17 +10,18 @@ import './site.css';
 const byName = (n: string | null) => ITEMS.find(i => i.name === n) ?? null;
 const fromURL = () => byName(new URLSearchParams(location.search).get('l'))?.name ?? null;
 
-function Cell({ item, open, onOpen }: { item: Item; open: boolean; onOpen: (n: string, el: HTMLElement) => void }) {
+function Cell({ item, first, open, onOpen }: { item: Item; first: boolean; open: boolean; onOpen: (n: string, el: HTMLElement) => void }) {
   return (
     <button
       type="button"
-      className={item.hero ? 'cell hero' : 'cell'}
+      className={item.hero ? 'cell hero' : item.def.aspect && item.def.aspect > 2 ? 'cell wide' : 'cell'}
       data-name={item.name}
       aria-label={`${item.title}, open in the playground`}
       aria-expanded={open}
       onClick={e => onOpen(item.name, e.currentTarget)}
     >
       <item.C size={fit(item.def, item.hero ? 360 : 180)} label={item.title} />
+      {first && <span className="g" aria-hidden="true">{item.group}</span>}
       <span className="t" aria-hidden="true">{item.title}</span>
     </button>
   );
@@ -87,18 +87,9 @@ function App() {
         </nav>
       </header>
       <main className={open ? 'is-open' : undefined}>
-        {GROUPS.map(g => {
-          const list = ITEMS.filter(i => i.group === g);
-          if (!list.length) return null;
-          return (
-            <section key={g} aria-labelledby={`g-${g}`}>
-              <h2 className="sec" id={`g-${g}`}>{g}</h2>
-              <div className="wall">
-                {list.map(i => <Cell key={i.name} item={i} open={open === i.name} onOpen={onOpen} />)}
-              </div>
-            </section>
-          );
-        })}
+        <div className="wall">
+          {ITEMS.map((i, k) => <Cell key={i.name} item={i} first={ITEMS[k - 1]?.group !== i.group} open={open === i.name} onOpen={onOpen} />)}
+        </div>
       </main>
       <aside id="playground" className={open && shown ? 'panel on' : 'panel'} aria-label="Playground" inert={!open} hidden={!item}>
         {item && <Playground key={`${item.name}-${start.nonce}`} item={item} start={start} open={!!open} onClose={close} />}

@@ -8,3 +8,4 @@ e2e-results.json
 .registry-check
 .vercel
 .DS_Store
+.env*

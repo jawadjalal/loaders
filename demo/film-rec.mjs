@@ -58,7 +58,8 @@ let f = 0, hold = -1;
 for (; f < N; f++) {
   await page.evaluate(ms => window.__step(ms), dt);
   // let real timers inside the page (fetch, images, iframe loads) settle when the film asks
-  if (await page.evaluate(() => !!window.__settle)) { await page.waitForTimeout(1500); await page.evaluate(() => { window.__settle = false; }); }
+  const settle = await page.evaluate(() => +window.__settle || 0);
+  if (settle) { await page.waitForTimeout(settle); await page.evaluate(() => { window.__settle = 0; }); }
   await page.screenshot({ path: `${dir}/${String(f).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 94 });
   if (hold < 0 && await page.evaluate(() => !!window.__done)) hold = 6;
   if (hold >= 0 && hold-- === 0) { f++; break; }

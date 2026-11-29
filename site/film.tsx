@@ -84,18 +84,133 @@ function Film() {
   return <Frame dark={false}>{null}</Frame>;
 }
 
-/* ---------- the playground beat: the real site in an iframe, cropped at 2x ---------- */
-let playDone: () => void = () => {};
+/* ---------- the playground beat: the real site in an iframe, cropped at 2x, driven by an eased cursor ---------- */
+const VW = 1440, VH = 900;
+declare global { interface Window { __settle?: number } }
+interface Cam { x: number; y: number; k: number }
+const ease = (x: number) => (x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2);
+const frame = () => new Promise<number>(r => requestAnimationFrame(r));
+async function tween(ms: number, fn: (k: number) => void) {
+  const t0 = performance.now();
+  for (;;) {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    fn(ease(k));
+    if (k >= 1) return;
+    await frame();
+  }
+}
+
+let playReady: (w: Window) => void = () => {};
+let camSet: (c: Cam) => void = () => {};
+let curSet: (c: { x: number; y: number; down: boolean; on: boolean }) => void = () => {};
+
 function Play() {
-  useEffect(() => { playDone(); }, []);
-  return <Frame dark={false}>{null}</Frame>;
+  const ifr = useRef<HTMLIFrameElement>(null);
+  const [cam, setCam] = useState<Cam>({ x: 0, y: 60, k: 2 });
+  const [cur, setCur] = useState({ x: 520, y: 700, down: false, on: false });
+  camSet = setCam; curSet = setCur;
+  useEffect(() => {
+    try { localStorage.setItem('cl-theme', 'light'); } catch { /* private mode */ }
+    const el = ifr.current;
+    if (!el) return;
+    const go = () => { if (el.contentWindow) playReady(el.contentWindow); };
+    el.addEventListener('load', go);
+    return () => el.removeEventListener('load', go);
+  }, []);
+  const sx = (cur.x - cam.x) * cam.k, sy = (cur.y - cam.y) * cam.k;
+  return (
+    <Frame dark={false}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: VW, height: VH, transformOrigin: '0 0', transform: `scale(${cam.k}) translate(${-cam.x}px, ${-cam.y}px)` }}>
+        <iframe ref={ifr} src="/?film=1" title="Playground" style={{ width: VW, height: VH, border: 0, display: 'block', background: '#F6F7F9' }} />
+      </div>
+      <svg width="40" height="40" viewBox="0 0 24 24" style={{ position: 'absolute', left: sx - 6, top: sy - 3, opacity: cur.on ? 1 : 0, transform: `scale(${cur.down ? .9 : 1})`, transformOrigin: '6px 3px', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.25))' }}>
+        <path d="M5 2.5v17.2l4.3-4.1 2.8 6.2 3.1-1.4-2.8-6.1h6.1z" fill="#111214" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+      </svg>
+    </Frame>
+  );
+}
+
+/** the cursor and camera, moved together on eased paths; the cursor settles before every click */
+async function playground(w: Window) {
+  const d = w.document, W = w as unknown as typeof globalThis;
+  const q = <T extends Element>(sel: string) => d.querySelector<T>(sel);
+  const rect = (el: Element | null) => { const r = el?.getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2, r } : { x: 0, y: 0, r: null }; };
+  let cam: Cam = { x: 0, y: 60, k: 2 }, cur = { x: 520, y: 700, down: false, on: true };
+  const put = () => { camSet({ ...cam }); curSet({ ...cur }); };
+  const move = async (ms: number, to: { x?: number; y?: number }, camTo?: Partial<Cam>) => {
+    const c0 = { ...cam }, p0 = { ...cur }, c1 = { ...cam, ...camTo };
+    await tween(ms, k => {
+      cam = { x: c0.x + (c1.x - c0.x) * k, y: c0.y + (c1.y - c0.y) * k, k: c0.k + (c1.k - c0.k) * k };
+      cur = { ...cur, x: p0.x + ((to.x ?? p0.x) - p0.x) * k, y: p0.y + ((to.y ?? p0.y) - p0.y) * k };
+      put();
+    });
+  };
+  const press = async (el: HTMLElement | null) => {
+    cur.down = true; put(); await wait(110);
+    el?.click();
+    cur.down = false; put(); await wait(140);
+  };
+  const setter = Object.getOwnPropertyDescriptor(W.HTMLInputElement.prototype, 'value')?.set;
+  const drag = async (label: string, to: number, ms: number) => {
+    const input = Array.from(d.querySelectorAll<HTMLInputElement>('input[type=range]')).find(i => i.closest('.row')?.textContent?.includes(label));
+    if (!input) return;
+    const min = +input.min, max = +input.max, from = +input.value, r = input.getBoundingClientRect();
+    const tx = (v: number) => r.left + 9 + ((v - min) / (max - min)) * (r.width - 18);
+    await move(520, { x: tx(from), y: r.top + r.height / 2 });
+    cur.down = true; put(); await wait(90);
+    await tween(ms, k => {
+      const v = from + (to - from) * k;
+      setter?.call(input, String(v));
+      input.dispatchEvent(new W.Event('input', { bubbles: true }));
+      cur.x = tx(v); put();
+    });
+    cur.down = false; put(); await wait(120);
+  };
+  Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
+
+  put();
+  await wait(350);
+  // open Thinking: the panel slides over the wall while the camera follows it right
+  const cell = q<HTMLElement>('.cell[data-name="thinking"]');
+  const c = rect(cell);
+  await move(650, { x: c.x + 30, y: c.y + 20 });
+  await press(cell);
+  await move(900, { x: 1010, y: 380 }, { x: VW - 960, y: 40 });
+  await wait(250);
+  await drag('Speed', 2.4, 900);
+  await drag('Density', 1, 800);
+  // a palette, then down to the export
+  const sw = d.querySelectorAll<HTMLElement>('.swatches .sw')[2] ?? null;
+  const panel = q<HTMLElement>('.panel');
+  const s2 = rect(sw);
+  await move(700, { x: s2.x, y: s2.y }, { y: Math.max(0, Math.min(VH - 540, s2.y - 300)) });
+  await press(sw);
+  await wait(300);
+  if (panel) {
+    const top = panel.scrollTop, out = q<HTMLElement>('.out');
+    const want = out ? out.getBoundingClientRect().top + panel.scrollTop - 120 : 400;
+    const y0 = cur.y;
+    await tween(800, k => { panel.scrollTop = top + (want - top) * k; cur.y = y0 - (want - top) * k * .4; put(); });
+  }
+  const tab = Array.from(d.querySelectorAll<HTMLElement>('[role=tab]')).find(t => t.textContent === 'Prompt') ?? null;
+  const t = rect(tab);
+  await move(560, { x: t.x, y: t.y });
+  await press(tab);
+  await wait(500);
+  const btn = q<HTMLElement>('.out .ink'), b = rect(btn);
+  await move(560, { x: b.x, y: b.y });
+  await press(btn);
+  await wait(1100);
+  cur.on = false; put();
 }
 
 async function film() {
   setScene(shot('pendulum', true));
   await wait(3000);
   for (const it of ITEMS) { setScene(shot(it.name)); await wait(BEAT); }
-  await new Promise<void>(r => { playDone = r; setScene({ kind: 'play' }); });
+  const w = await new Promise<Window>(r => { playReady = r; window.__settle = 4500; setScene({ kind: 'play' }); });
+  await wait(100);
+  await playground(w);
   setScene({ kind: 'end' });
   await wait(2600);
   window.__done = true;
