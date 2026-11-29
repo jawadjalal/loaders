@@ -230,7 +230,7 @@ export function mount<S>(el: HTMLElement, def: LoaderDef<S>, props: LoaderProps 
     const p = resolve(def, q, q.seed ?? seed, inkOf());
     const key = [p.w, p.h, p.palette, p.density, p.stroke, p.seed, p.words, q.easing].join('|');
     ctx.p = p;
-    if (key === built) return;
+    if (key === built) return false;
     built = key;
     if (def.destroy && ctx.s !== undefined) def.destroy(ctx);
     el.textContent = '';
@@ -248,6 +248,7 @@ export function mount<S>(el: HTMLElement, def: LoaderDef<S>, props: LoaderProps 
     }
     ctx.rnd = rng(p.seed);
     ctx.s = def.setup(ctx);
+    return true;
   };
   const draw = (dt: number) => {
     const g = ctx.g;
@@ -285,8 +286,8 @@ export function mount<S>(el: HTMLElement, def: LoaderDef<S>, props: LoaderProps 
     update(next) {
       if (!next.done) k = 1;
       q = next;
-      build();
-      if (!off) draw(0);
+      // a rebuilt loader draws at once, so it never shows an empty frame
+      if (build() || !off) draw(0);
       sync();
     },
     destroy() {

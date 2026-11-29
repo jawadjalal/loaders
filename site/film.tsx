@@ -169,16 +169,16 @@ async function playground(w: Window) {
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
 
   put();
-  await wait(350);
+  await wait(150);
   // open Thinking: the panel slides over the wall while the camera follows it right
   const cell = q<HTMLElement>('.cell[data-name="thinking"]');
   const c = rect(cell);
   await move(650, { x: c.x + 30, y: c.y + 20 });
   await press(cell);
-  await move(900, { x: 1010, y: 380 }, { x: VW - 960, y: 40 });
-  await wait(250);
-  await drag('Speed', 2.4, 900);
-  await drag('Density', 1, 800);
+  await move(850, { x: 1010, y: 380 }, { x: VW - 960, y: 40 });
+  await wait(150);
+  await drag('Speed', 2.4, 760);
+  await drag('Density', 1, 680);
   // a palette, then down to the export
   const sw = d.querySelectorAll<HTMLElement>('.swatches .sw')[2] ?? null;
   const panel = q<HTMLElement>('.panel');
@@ -190,7 +190,7 @@ async function playground(w: Window) {
     const top = panel.scrollTop, out = q<HTMLElement>('.out');
     const want = out ? out.getBoundingClientRect().top + panel.scrollTop - 120 : 400;
     const y0 = cur.y;
-    await tween(800, k => { panel.scrollTop = top + (want - top) * k; cur.y = y0 - (want - top) * k * .4; put(); });
+    await tween(650, k => { panel.scrollTop = top + (want - top) * k; cur.y = y0 - (want - top) * k * .4; put(); });
   }
   const tab = Array.from(d.querySelectorAll<HTMLElement>('[role=tab]')).find(t => t.textContent === 'Prompt') ?? null;
   const t = rect(tab);
@@ -200,7 +200,7 @@ async function playground(w: Window) {
   const btn = q<HTMLElement>('.out .ink'), b = rect(btn);
   await move(560, { x: b.x, y: b.y });
   await press(btn);
-  await wait(1100);
+  await wait(800);
   cur.on = false; put();
 }
 
