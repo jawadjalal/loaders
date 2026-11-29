@@ -37,7 +37,7 @@ const flock: LoaderDef<S> = {
     if (!g) return;
     const S = p.h, ox = (p.w - S) / 2, [lx, ly] = lead(s);
     g.strokeStyle = p.ink;
-    g.lineWidth = Math.max(1, S * .02);
+    g.lineWidth = Math.max(1, Math.min(S * .02, 1.5 + S * .006));
     g.lineCap = 'round';
     g.globalAlpha = .8;
     g.beginPath();

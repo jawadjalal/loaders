@@ -20,7 +20,7 @@ const FRAME: Record<string, { size?: number; phase?: number; props?: Record<stri
   scramble: { size: 240, phase: .2, props: { text: 'Decrypting' } }, typewriter: { size: 220, phase: .3, props: { text: ['Reading files'] } },
   shimmer: { size: 240, phase: .1, props: { text: 'Thinking' } }, anagram: { size: 240, phase: 1.15, props: { text: 'Planning' } },
   counter: { size: 260, phase: .9, props: { text: 'tokens' } }, braille: { size: 240, props: { text: 'Working' } },
-  dotfield: { phase: 2 }, orbit: { phase: 1.2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: {}, flock: {},
+  dotfield: { phase: 2 }, orbit: { phase: 1.2 }, breathe: { phase: 1.5 }, halftone: { phase: 1 }, ascii: { phase: 1 }, flow: { props: { stroke: 3, density: .9 } }, flock: {},
   dither: { phase: .3 }, bloom: { phase: 1 }, liquid: { phase: 1.1 }, pendulum: { phase: 6.6, props: { density: 1 } }, beads: { size: 520, phase: .2 },
   fold: { phase: .25 }, ink: { phase: 1.1 }, squircle: { phase: .75 }, polygon: { phase: 1.25 }, draw: { phase: .55 },
   inchworm: { size: 100, phase: .2 }, skeleton: { size: 420 }, ticks: { phase: .4 }, mesh: { phase: 2 }, glass: { phase: 1.2 }, grain: { phase: .6 },
@@ -156,7 +156,7 @@ async function playground(w: Window) {
     if (!input) return;
     const min = +input.min, max = +input.max, from = +input.value, r = input.getBoundingClientRect();
     const tx = (v: number) => r.left + 9 + ((v - min) / (max - min)) * (r.width - 18);
-    await move(520, { x: tx(from), y: r.top + r.height / 2 });
+    await move(450, { x: tx(from), y: r.top + r.height / 2 });
     cur.down = true; put(); await wait(90);
     await tween(ms, k => {
       const v = from + (to - from) * k;
@@ -169,38 +169,38 @@ async function playground(w: Window) {
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
 
   put();
-  await wait(150);
+  await wait(100);
   // open Thinking: the panel slides over the wall while the camera follows it right
   const cell = q<HTMLElement>('.cell[data-name="thinking"]');
   const c = rect(cell);
-  await move(650, { x: c.x + 30, y: c.y + 20 });
+  await move(500, { x: c.x + 30, y: c.y + 20 });
   await press(cell);
-  await move(850, { x: 1010, y: 380 }, { x: VW - 960, y: 40 });
-  await wait(150);
-  await drag('Speed', 2.4, 760);
-  await drag('Density', 1, 680);
+  await move(750, { x: 1010, y: 380 }, { x: VW - 960, y: 40 });
+  await wait(100);
+  await drag('Speed', 2.4, 620);
+  await drag('Density', 1, 560);
   // a palette, then down to the export
   const sw = d.querySelectorAll<HTMLElement>('.swatches .sw')[2] ?? null;
   const panel = q<HTMLElement>('.panel');
   const s2 = rect(sw);
-  await move(700, { x: s2.x, y: s2.y }, { y: Math.max(0, Math.min(VH - 540, s2.y - 300)) });
+  await move(550, { x: s2.x, y: s2.y }, { y: Math.max(0, Math.min(VH - 540, s2.y - 300)) });
   await press(sw);
-  await wait(300);
+  await wait(150);
   if (panel) {
     const top = panel.scrollTop, out = q<HTMLElement>('.out');
     const want = out ? out.getBoundingClientRect().top + panel.scrollTop - 120 : 400;
     const y0 = cur.y;
-    await tween(650, k => { panel.scrollTop = top + (want - top) * k; cur.y = y0 - (want - top) * k * .4; put(); });
+    await tween(550, k => { panel.scrollTop = top + (want - top) * k; cur.y = y0 - (want - top) * k * .4; put(); });
   }
   const tab = Array.from(d.querySelectorAll<HTMLElement>('[role=tab]')).find(t => t.textContent === 'Prompt') ?? null;
   const t = rect(tab);
-  await move(560, { x: t.x, y: t.y });
+  await move(450, { x: t.x, y: t.y });
   await press(tab);
-  await wait(500);
+  await wait(250);
   const btn = q<HTMLElement>('.out .ink'), b = rect(btn);
-  await move(560, { x: b.x, y: b.y });
+  await move(450, { x: b.x, y: b.y });
   await press(btn);
-  await wait(800);
+  await wait(700);
   cur.on = false; put();
 }
 
@@ -212,7 +212,7 @@ async function film() {
   await wait(100);
   await playground(w);
   setScene({ kind: 'end' });
-  await wait(2600);
+  await wait(2300);
   window.__done = true;
 }
 

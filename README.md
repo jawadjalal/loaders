@@ -81,6 +81,20 @@ l.update({ done: true, doneLabel: 'Ready' });
 - **SSR safe.** The server renders a sized, labelled box; nothing touches `window` until it mounts, so there's no layout shift.
 - **No dependencies** besides React, and React is optional.
 
+## Numbers
+
+Measured, not estimated. Sizes are minified and gzipped; `npm run size` prints the full table.
+
+| | |
+|---|---|
+| A loader's own code | 417 B to 1,176 B, median 644 B (liquid is the largest) |
+| The runtime it needs (`mount`) | 1,829 B |
+| A loader with its runtime | 2.4 to 3.2 KB; the three shaders 3.6 to 3.8 KB with the WebGL helper |
+| All 35 as React components | 17.8 KB |
+| All 35 on one page at once | 58.8 fps, p95 frame 16.8 ms, headless Chromium on a 2 vCPU box with no GPU |
+| axe (WCAG 2.2 AA + best practice) | 0 violations on the gallery and playground, light and dark |
+| Tests | 283 unit (every loader: label, SSR, still pose, cleanup, seeding), 11 end to end |
+
 ## Make your own
 
 ```ts

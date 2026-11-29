@@ -9,6 +9,9 @@ import './site.css';
 interface Stat { fps: number; p95: number; frames: number; n: number; ready: boolean }
 declare global { interface Window { __perf?: () => Stat } }
 
+// ?cell=200 draws every loader bigger, to measure the cost at gallery sizes
+const CELL = Math.max(64, Math.min(400, +(new URLSearchParams(location.search).get('cell') ?? 112) || 112));
+
 function Perf() {
   const [stat, setStat] = useState<Stat>({ fps: 0, p95: 0, frames: 0, n: ITEMS.length, ready: false });
   useEffect(() => {
@@ -37,8 +40,8 @@ function Perf() {
     <main className="perf">
       <h1>All loaders at once</h1>
       <p aria-live="off">{stat.n} loaders · {stat.fps.toFixed(1)} fps · p95 frame {stat.p95.toFixed(1)} ms{stat.ready ? '' : ' · measuring'}</p>
-      <div className="perf-grid">
-        {ITEMS.map(i => <div key={i.name}><i.C size={fit(i.def, 112)} label={i.title} /></div>)}
+      <div className="perf-grid" style={{ gridTemplateColumns: `repeat(auto-fill, ${CELL}px)` }}>
+        {ITEMS.map(i => <div key={i.name} style={{ width: CELL, height: CELL }}><i.C size={fit(i.def, CELL)} label={i.title} /></div>)}
       </div>
     </main>
   );
